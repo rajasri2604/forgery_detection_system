@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Home | CertShield{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-card">
+        <p class="kicker">Forgery Certificate Detection</p>
+        <h1>Secure, role-based certificate verification platform</h1>
+        <p>Prevent duplicate uploads, track all actions with audit logs, and verify certificates with exact and normalized fingerprint matching.</p>
+        <div class="cta-row">
+            <a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
+            <a class="btn btn-secondary" href="{{ url_for('signup') }}">Create Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

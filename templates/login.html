@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Login | CertShield{% endblock %}
+
+{% block content %}
+<section class="auth-grid">
+    <div class="form-card">
+        <h2>Welcome Back</h2>
+        <p>Sign in to manage certificate upload and verification.</p>
+        <form method="POST" class="form-stack">
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p class="form-footer">No account? <a href="{{ url_for('signup') }}">Sign up</a></p>
+    </div>
+</section>
+{% endblock %}

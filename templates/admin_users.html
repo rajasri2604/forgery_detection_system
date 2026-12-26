@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Users | CertShield{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>User Management</h2>
+    <p>Manage account role and activation status.</p>
+
+    <div class="table-wrap">
+        <table class="activity-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user['id'] }}</td>
+                        <td>{{ user['full_name'] }}</td>
+                        <td>{{ user['email'] }}</td>
+                        <td>{{ user['role'] }}</td>
+                        <td>{{ 'Active' if user['is_active'] else 'Disabled' }}</td>
+                        <td>{{ user['created_at'] }}</td>
+                        <td>
+                            <form method="POST" class="inline-form">
+                                <input type="hidden" name="user_id" value="{{ user['id'] }}">
+                                <input type="hidden" name="action" value="toggle_active">
+                                <button class="btn btn-secondary" type="submit">{{ 'Disable' if user['is_active'] else 'Enable' }}</button>
+                            </form>
+                            <form method="POST" class="inline-form role-form">
+                                <input type="hidden" name="user_id" value="{{ user['id'] }}">
+                                <input type="hidden" name="action" value="set_role">
+                                <select name="new_role">
+                                    <option value="student" {% if user['role']=='student' %}selected{% endif %}>student</option>
+                                    <option value="staff" {% if user['role']=='staff' %}selected{% endif %}>staff</option>
+                                    <option value="admin" {% if user['role']=='admin' %}selected{% endif %}>admin</option>
+                                </select>
+                                <button class="btn btn-primary" type="submit">Update Role</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

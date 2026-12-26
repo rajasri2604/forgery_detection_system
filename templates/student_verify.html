@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Self Verify | CertShield{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Self Verify Certificate</h2>
+    <p>Upload your certificate to check whether it matches records under your account.</p>
+
+    <form method="POST" enctype="multipart/form-data" class="form-stack">
+        <label>Certificate File (PNG/JPG/JPEG/PDF)</label>
+        <input type="file" name="certificate" accept=".png,.jpg,.jpeg,.pdf" required>
+
+        <button type="submit" class="btn btn-primary">Check My Certificate</button>
+    </form>
+</section>
+{% endblock %}

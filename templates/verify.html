@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Certificate | CertShield{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Verify Certificate</h2>
+    <p>Upload a certificate to verify authenticity using exact and normalized fingerprint checks.</p>
+
+    <form method="POST" enctype="multipart/form-data" class="form-stack">
+        <label>Certificate File (PNG/JPG/JPEG/PDF)</label>
+        <input type="file" name="certificate" accept=".png,.jpg,.jpeg,.pdf" required>
+
+        <button type="submit" class="btn btn-primary">Verify</button>
+    </form>
+</section>
+{% endblock %}

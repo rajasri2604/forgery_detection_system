@@ -1,0 +1,11 @@
+flask
+torch
+torchvision
+transformers
+pillow
+opencv-python
+sqlalchemy
+twilio
+pymupdf
+pdf2image
+pytesseract

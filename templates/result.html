@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Verification Result | CertShield{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Verification Result</h2>
+
+    {% if status == "Genuine" %}
+        <div class="status status-good">Certificate is Genuine</div>
+    {% else %}
+        <div class="status status-bad">Certificate is Forged</div>
+    {% endif %}
+
+    <div class="result-grid">
+        <p><strong>Student Name:</strong> {{ student_name }}</p>
+        <p><strong>Register Number:</strong> {{ reg_no }}</p>
+        <p><strong>Match Type:</strong> {{ match_type }}</p>
+    </div>
+
+    <a class="btn btn-secondary" href="{{ url_for('verify') }}">Verify Another</a>
+</section>
+{% endblock %}
